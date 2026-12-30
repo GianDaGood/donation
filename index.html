@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10000b">
+<title>Donation</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #450020, transparent 50%),
+        linear-gradient(135deg, #080008, #180010, #050005);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff168c;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff168c;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+}
+
+/* LOGO */
+
+.logo-wrapper {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-ring {
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #ff168c;
+    border-bottom-color: #ff168c;
+    animation: rotate 3s linear infinite;
+    box-shadow: 0 0 15px #ff168c;
+}
+
+.logo-ring.second {
+    inset: -13px;
+    border: 1px dashed #ff65b5;
+    animation-direction: reverse;
+    animation-duration: 8s;
+}
+
+.logo {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff168c;
+    box-shadow: 0 0 25px #ff168c;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TITLE */
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: white;
+    margin-bottom: 12px;
+    text-shadow:
+        0 0 5px #ff168c,
+        0 0 15px #ff168c,
+        0 0 30px #ff168c;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 5px #ff168c, 0 0 15px #ff168c;
+    }
+    to {
+        text-shadow: 0 0 12px #ff168c, 0 0 35px #ff168c;
+    }
+}
+
+.subtitle {
+    font-family: 'Poppins', sans-serif;
+    color: #e7a3c5;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+/* DONATION CARD */
+
+.card {
+    position: relative;
+    padding: 25px 20px;
+    border-radius: 20px;
+    background: rgba(55, 0, 30, 0.48);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 50, 150, 0.35);
+    box-shadow:
+        0 0 20px rgba(255, 0, 120, 0.2),
+        inset 0 0 20px rgba(255, 0, 120, 0.08);
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        #ff168c,
+        #ff8ac7,
+        transparent,
+        #ff168c
+    );
+    background-size: 300% 300%;
+    animation: borderMove 4s linear infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes borderMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+.description {
+    font-family: 'Poppins', sans-serif;
+    color: #e8c4d7;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* QR CODE */
+
+.qr-container {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    padding: 10px;
+    background: white;
+    border-radius: 14px;
+    margin: 0 auto 22px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 22, 140, 0.5);
+}
+
+.qr-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* QR SCANNER */
+
+.scanner {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #ff168c;
+    box-shadow:
+        0 0 8px #ff168c,
+        0 0 18px #ff168c;
+    animation: scan 2.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0%, 100% {
+        top: 5px;
+    }
+    50% {
+        top: calc(100% - 8px);
+    }
+}
+
+/* NUMBER */
+
+.number-label {
+    font-family: 'Orbitron', sans-serif;
+    color: #ff8ac7;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.number-box {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(10, 0, 10, 0.8);
+    border: 1px solid #ff168c;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow: 0 0 12px rgba(255, 22, 140, 0.2);
+    margin-bottom: 18px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 7px;
+    border: 1px solid #ff168c;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #a00050, #ff168c);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 22, 140, 0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ff168c;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* NEON POPUP */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: rgba(35, 0, 22, 0.97);
+    border: 1px solid #ff168c;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 20px rgba(255, 22, 140, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 9999;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 23px;
+    color: #a86a8b;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+footer span {
+    color: #ff168c;
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+    <div class="logo-wrapper">
+        <div class="logo-ring"></div>
+        <div class="logo-ring second"></div>
+        <img src="Logo.png" class="logo" alt="Squad Logo">
+    </div>
+
+    <h1>DONATION</h1>
+    <div class="subtitle">YOUR SUPPORT HELP US A LOT</div>
+
+    <div class="card">
+
+        <p class="description">
+            Donations are completely optional.
+            Your support helps us improve, upgrade,
+            and maintain our server for a better experience.
+            Every contribution is appreciated, but never required.
+        </p>
+
+        <div class="qr-container">
+            <img src="qr.jpeg" id="qrImage" alt="Donation QR Code">
+            <div class="scanner"></div>
+        </div>
+
+        <div class="number-label">DONATION NUMBER</div>
+
+        <div class="number-box" id="donationNumber">
+            09603255796
+        </div>
+
+        <div class="buttons">
+            <button type="button" onclick="saveQR()">
+                SAVE QR CODE
+            </button>
+
+            <button type="button" onclick="saveNumber()">
+                SAVE NUMBER
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        MADE WITH <span>♥</span> JADEML TEAM
+    </footer>
+
+</div>
+
+<!-- POPUP NOTIFICATION -->
+
+<div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* FLOATING PARTICLES */
+
+const particleArea = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+    particle.style.opacity = Math.random();
+
+    particleArea.appendChild(particle);
+}
+
+/* TOAST NOTIFICATION */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("copyToast");
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+/* SAVE QR CODE */
+
+async function saveQR() {
+    const image = document.getElementById("qrImage");
+
+    if (!image.complete || image.naturalWidth === 0) {
+        showToast("✕ QR IMAGE NOT FOUND!");
+        return;
+    }
+
+    let objectURL = null;
+
+    try {
+        const canvas = document.createElement("canvas");
+
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/png");
+        });
+
+        if (!blob) {
+            throw new Error("Image conversion failed");
+        }
+
+        const file = new File(
+            [blob],
+            "Squad-Donation-QR.png",
+            { type: "image/png" }
+        );
+
+        // Share Sheet for supported mobile browsers
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [file] })
+        ) {
+            await navigator.share({
+                files: [file],
+                title: "Squad Donation QR Code"
+            });
+
+            showToast("✓ QR SHARE COMPLETED!");
+            return;
+        }
+
+        // Standard browser download
+        objectURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = objectURL;
+        link.download = "Squad-Donation-QR.png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        showToast("✓ QR DOWNLOAD REQUESTED!");
+
+    } catch (error) {
+        if (error.name === "AbortError") {
+            return;
+        }
+
+        window.open(image.src, "_blank");
+
+        showToast("OPENED QR IMAGE - SAVE IT MANUALLY");
+    } finally {
+        if (objectURL) {
+            setTimeout(() => {
+                URL.revokeObjectURL(objectURL);
+            }, 10000);
+        }
+    }
+}
+
+/* SAVE NUMBER */
+
+async function saveNumber() {
+    const number = document
+        .getElementById("donationNumber")
+        .innerText.trim();
+
+    // Method 1: Clipboard API
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(number);
+
+            showToast("✓ NUMBER COPIED SUCCESSFULLY!");
+            return;
+        }
+    } catch (error) {
+        // Continue to fallback
+    }
+
+    // Method 2: Fallback copy
+    const textarea = document.createElement("textarea");
+
+    textarea.value = number;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    textarea.style.top = "0";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, number.length);
+
+    let copied = false;
+
+    try {
+        copied = document.execCommand("copy");
+    } catch (error) {
+        copied = false;
+    }
+
+    textarea.remove();
+
+    if (copied) {
+        showToast("✓ NUMBER COPIED SUCCESSFULLY!");
+    } else {
+        prompt("Copy your donation number:", number);
+    }
+}
+
+</script>
+
+</body>
+</html>
